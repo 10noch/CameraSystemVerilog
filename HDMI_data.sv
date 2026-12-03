@@ -1,6 +1,6 @@
 import HDMI_info::*;
 logic pixel_clk; // Read clock
-logic [ADDR_BITS - 1] read_addr; // Read address
+logic [ADDR_BITS - 1:0] read_addr; // Read address
 logic [PIXEL_BITS-1:0] read_data; // Read data
 HDMI_data hdmi_data (
     // You use this to write to memory – Data to be displayed
