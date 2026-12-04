@@ -1,3 +1,9 @@
+//COMMENT AS A NOTE. The filename can be anything.sv. then we need to add it to each module by donig
+// module YourModule (input xxx, output xxx);
+//import HDMI_info::*;
+// The rest of your module
+//endmodule
+
 package HDMI_info;
     parameter int COLS   = 48;  // Set your # of samples/row
     parameter int ROWS   = 48;  // Set your # of rows
