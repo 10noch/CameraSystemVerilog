@@ -26,7 +26,9 @@ module controller(
     input logic vsync,
     input logic oddeven, // just go when 0, doesn't really actually matter
     output logic wea,
-    output logic [2:0] state // for tb debugging
+    output logic [2:0] state, // for tb debugging
+    output int delay_counter,
+    output int sample_counter
     );
  
  // delay counters
@@ -106,9 +108,9 @@ always_ff @ (negedge clk) begin
             if(oddeven == 1'b0) wea <= 1'b1;
             else wea <= 1'b0;
         end
-        WRITE_OFF: begin wea <= 1'b0;
+        WRITE_OFF: begin wea <= 1'b0; sample_counter <= sample_counter + 1;
         end
-        WRITE_DELAY: begin sample_counter <= sample_counter + 1;
+        WRITE_DELAY: begin delay_counter <= delay_counter + 1;
         end
     endcase
 end
