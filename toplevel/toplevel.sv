@@ -1,4 +1,3 @@
-
 `timescale 1ns / 1ps
 //////////////////////////////////////////////////////////////////////////////////
 // Company: 
@@ -29,7 +28,6 @@ module toplevel
         input logic vauxn0,                // Analog negative: Pmod JA pin 2 (A13)
         
         output logic [ADDR_BITS-1:0] read_addr, // Sized for memory
-        input logic [PIXEL_BITS-1:0] read_data, // Sized for memory
         output logic [7:0] red, // red pixel information
         output logic [7:0] green, // green pixel information
         output logic [7:0] blue, // blue pixel information
