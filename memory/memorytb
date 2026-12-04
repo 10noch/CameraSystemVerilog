@@ -1,0 +1,52 @@
+`timescale 1ns / 1ps
+//////////////////////////////////////////////////////////////////////////////////
+// Company: 
+// Engineer: 
+// 
+// Create Date: 12/03/2026 06:40:47 PM
+// Design Name: 
+// Module Name: memorytb
+// Project Name: 
+// Target Devices: 
+// Tool Versions: 
+// Description: 
+// 
+// Dependencies: 
+// 
+// Revision:
+// Revision 0.01 - File Created
+// Additional Comments:
+// 
+//////////////////////////////////////////////////////////////////////////////////
+
+
+module memorytb(
+    );
+    
+logic clk = 0, wea, sample_valid;
+logic [11:0] sample_data;
+logic [7:0] display_data;
+logic [2:0] state;
+
+memory dut (.clk(clk), .wea(wea), .sample_valid(sample_valid), .sample_data(sample_data), .display_data(display_data), .state(state)); 
+
+initial begin
+wea = 1'b0;
+sample_valid = 1'b0;
+sample_data = 12'b000000000000;
+#10
+wea = 1'b1;
+#4
+wea = 1'b0;
+#5
+sample_valid = 1'b1;
+sample_data = 12'b111111111110;
+#1
+sample_valid = 1'b0;
+#10
+$finish;
+end
+always begin
+    #1 clk = ~clk;
+end
+endmodule
