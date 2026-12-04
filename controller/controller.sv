@@ -20,7 +20,9 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
-module controller(
+module controller
+    import HDMI_info::*; // Header include
+    (
     input logic clk,
     input logic csync,
     input logic cvsync,
