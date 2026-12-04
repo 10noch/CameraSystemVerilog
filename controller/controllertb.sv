@@ -22,10 +22,11 @@
 
 module controllertb(
     );
-    
-controller dut (.clk(clk), .hsync(hsync), .vsync(vsync), .oddeven(oddeven), .wea(wea), .state(state));
 logic clk=0, hsync, vsync, oddeven, wea;
 logic [2:0] state;
+int delay_counter, sample_counter;
+controller dut (.clk(clk), .hsync(hsync), .vsync(vsync), .oddeven(oddeven), .wea(wea), .state(state), .delay_counter(delay_counter), .sample_counter(sample_counter));
+
 
 initial begin
 vsync = 1'b1;
@@ -39,7 +40,8 @@ vsync = 1'b1;
 hsync = 1'b0;
 #10
 hsync = 1'b1;
-#10000
+#20000
+
 $finish;
 end
 always begin
