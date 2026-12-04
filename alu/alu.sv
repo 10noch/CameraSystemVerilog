@@ -20,7 +20,9 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
-module alu(
+module alu
+    import HDMI_info::*; // Header include
+    (
     input logic [7:0] display_data,
     output logic [7:0] processed_data
     );
