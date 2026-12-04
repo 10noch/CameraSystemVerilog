@@ -1,3 +1,6 @@
+//COMMMEMENENENENENENNENENTTTTTTT ALSO IN "apendix A" yes it's mistyped there are stpes you have to do and then
+// it creates code that looks like the green text and then we have to copy it into our block
+
 `timescale 1ns / 1ps
 //////////////////////////////////////////////////////////////////////////////////
 // Company: 
