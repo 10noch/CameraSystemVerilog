@@ -24,7 +24,7 @@ module controller(
     input logic clk,
     input logic hsync,
     input logic vsync,
-    input logic oddeven,
+    input logic oddeven, // just go when 0, doesn't really actually matter
     output logic wea
     );
  
@@ -95,13 +95,20 @@ end
 // depending on what the state is, then we do stuff
 always_ff @ (negedge clk) begin
     case(state)
-         WAIT_VSYNC_L,
-        WAIT_VSYNC_H,
-        WAIT_HSYNC_L,
-        HSYNC_DELAY,
-        WRITE_ON,
-        WRITE_OFF,
-        WRITE_DELAY
+        WAIT_VSYNC_L:;
+        WAIT_VSYNC_H:; 
+        WAIT_HSYNC_L: begin sample_counter <= 0; delay_counter <= 0;
+        end
+        HSYNC_DELAY: begin delay_counter <= delay_counter + 1;
+        end
+        WRITE_ON: begin delay_counter <= 0;
+            if(oddeven == 1'b0) wea <= 1'b1;
+            else wea <= 1'b0;
+        end
+        WRITE_OFF: begin wea <= 1'b0;
+        end
+        WRITE_DELAY: begin sample_counter <= sample_counter + 1;
+        end
     endcase
 end
 endmodule
