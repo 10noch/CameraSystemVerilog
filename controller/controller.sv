@@ -32,6 +32,7 @@ module controller(
     );
  
  // delay counters
+ int write_counter;
  int delay_counter;  
  int sample_counter; 
 
@@ -79,7 +80,8 @@ always_comb begin
        end
        WRITE_ON: begin
             if(vsync == 1'b0) next_state = WAIT_VSYNC_H; //if vysnc went low, then we stop and we start waiting for it to go back high
-            else next_state = WRITE_OFF; //otherwise we immeidately go to turn write off
+            else if (write_counter == 4) next_state = WRITE_OFF; //otherwise we immeidately go to turn write off
+            else next_state = WRITE_ON;
        end
        WRITE_OFF: begin
             if(vsync == 1'b0) next_state = WAIT_VSYNC_H; //if vsync is low then we stop and we start waiting for it to go back high
@@ -104,13 +106,13 @@ always_ff @ (negedge clk) begin
         end
         HSYNC_DELAY: begin delay_counter <= delay_counter + 1;
         end
-        WRITE_ON: begin delay_counter <= 0;
+        WRITE_ON: begin delay_counter <= 0; write_counter <= write_counter + 1;
             if(oddeven == 1'b0) wea <= 1'b1;
             else wea <= 1'b0;
         end
         WRITE_OFF: begin wea <= 1'b0; sample_counter <= sample_counter + 1;
         end
-        WRITE_DELAY: begin delay_counter <= delay_counter + 1;
+        WRITE_DELAY: begin delay_counter <= delay_counter + 1; write_counter <= 0;
         end
     endcase
 end
