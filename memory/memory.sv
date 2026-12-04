@@ -23,7 +23,9 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
-module memory(
+module memory
+    import HDMI_info::*; // Header include
+    (
     input logic clk,
     input logic sample_valid,
     input logic [11:0] sample,
