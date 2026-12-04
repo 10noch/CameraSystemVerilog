@@ -25,7 +25,8 @@ module controller(
     input logic hsync,
     input logic vsync,
     input logic oddeven, // just go when 0, doesn't really actually matter
-    output logic wea
+    output logic wea,
+    output logic [2:0] state // for tb debugging
     );
  
  // delay counters
