@@ -30,13 +30,19 @@ module alutb(
     
     initial begin
         display_data = 8'b00000000;
-        #200
+        #400;
         display_data = 8'b11101111;
-        #200
+        #400;
         display_data = 8'b00010100;
-        #200
+        #400;
         display_data = 8'b01111101;
-        #200
+        #400;
+        display_data = 8'b11000110;
+        #400;
+        display_data = 8'b01110100;
+        #400;
+        display_data = 8'b00000101;
+        #400;
     end
     
 endmodule
