@@ -1,9 +1,6 @@
 //COMMMEMENENENENENENNENENTTTTTTT ALSO IN "apendix A" yes it's mistyped there are stpes you have to do and then
 // it creates code that looks like the green text and then we have to copy it into our block
 
-//COMMMEMENENENENENENNENENTTTTTTT ALSO IN "apendix A" yes it's mistyped there are stpes you have to do and then
-// it creates code that looks like the green text and then we have to copy it into our block
-
 `timescale 1ns / 1ps
 //////////////////////////////////////////////////////////////////////////////////
 // Company: 
@@ -29,7 +26,7 @@
 module memory(
     input logic clk,
     input logic sample_valid,
-    input logic [11:0] sample_data,
+    input logic [11:0] sample,
     input logic wea,
     output logic [7:0] display_data,
     output logic [1:0] state
@@ -68,7 +65,7 @@ always_comb begin
     case(state)
         WAIT_W:;
         WAIT_S:;
-        SAVE: begin display_data <= sample_data[11:3];
+        SAVE: begin display_data <= sample[11:3];
         end
     endcase
 end
