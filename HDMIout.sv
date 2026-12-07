@@ -1,7 +1,7 @@
-module HDMout
+module HDMIout
     import HDMI_info::*;              // Header include
 (
-    input  logic pixel_clk,           // CHANGED: now an input (25 MHz from the Clocking Wizard). The clk port is gone.
+    input  logic pixel_clk,
     output logic [ADDR_BITS-1:0] read_addr,       // Sized for memory
     input  logic [PIXEL_BITS-1:0] read_data,     // Sized for memory
     output logic [7:0] red,           // red pixel information
@@ -18,8 +18,6 @@ module HDMout
     localparam int H_TOTAL = 800;
     localparam int V_TOTAL = 525;
 
-    // CHANGED: the clk_div divider is gone (pixel_clk comes in from outside).
-
     // Where you are in the HDMI display area
     logic [9:0] x = 0;
     logic [9:0] y = 0;
@@ -32,7 +30,6 @@ module HDMout
     // Delay image enable to match synchronous BRAM output.
     logic image_valid = 0;
 
-    // CHANGED: new. A 24-bit pixel built from read_data (gray: same byte on all three colors).
     logic [23:0] pix;
 
     // Keeping track of whether you are in boundary of the HDMI display.
@@ -84,7 +81,6 @@ module HDMout
     always_ff @(posedge pixel_clk)
         image_valid <= image_on;
 
-    // CHANGED: new. Never indexes past the end of an 8-bit read_data.
     assign pix = COLOR ? 24'(read_data) : {3{8'(read_data)}};
 
     // RGB output
@@ -94,13 +90,11 @@ module HDMout
         blue  = 0;
 
         if (de && image_valid) begin
-            red   = pix[23:16];       // CHANGED: was an if (COLOR) / else on read_data
+            red   = pix[23:16];
             green = pix[15:8];
             blue  = pix[7:0];
         end
     end
-
-    // CHANGED: "assign pixel_clk = clk_div[1]" is gone.
 
     // VGA synchronization
     assign de = (x < SCREEN_W && y < SCREEN_H);
